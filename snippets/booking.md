@@ -6,7 +6,7 @@
 
 <dialog id="booking-dialog" aria-label="Book a meeting with Conrad Ho">
   <button class="booking-dialog__close" data-booking-close aria-label="Close">&times;</button>
-  <iframe data-src="https://www.cal.eu/conrad-ho" title="Booking calendar"></iframe>
+  <iframe data-src="https://cal.com/conrad-ho-cvc1ga" title="Booking calendar"></iframe>
 </dialog>
 
-If the window doesn't open, please click [here](https://www.cal.eu/conrad-ho) to use the booking page directly.
+If the window doesn't open, please click [here](https://cal.com/conrad-ho-cvc1ga) to use the booking page directly.
