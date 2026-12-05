@@ -62,3 +62,9 @@ if __name__ == "__main__":
             n = VID.sub(lambda m: re.sub(rb"\d", b"0", m.group(0)), bytes(d))
             if n != bytes(d):
                 open(f, "wb").write(n); print("location removed:", f)
+    # Hard fail if any location marker survives (XMP/IPTC GPS, city fields, unparsed video tags).
+    RESID = re.compile(rb"GPSLatitude|GPSLongitude|exif:GPS|photoshop:City|Iptc4xmpCore:Location|[+-][1-9]\d\.\d{3,}[+-]\d{3}\.\d{3,}")
+    bad = [f for f in sys.argv[1:] if RESID.search(open(f, "rb").read())]
+    for f in bad:
+        print("location metadata still present, strip it manually:", f)
+    sys.exit(1 if bad else 0)
